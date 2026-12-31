@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher Sound Library · 관리자</title>
+<style>
+:root{font-family:Inter,"Noto Sans KR",system-ui,sans-serif;color:#172033;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:#667085;font-size:14px}
+.pill{background:#e8efff;color:#3157a6;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700}
+.panel{background:white;border:1px solid #e4e8f0;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #17203308}
+.panel h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#475467;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;border:1px solid #d6dce7;border-radius:9px;background:#fff;color:#172033}
+button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;background:#315bd6;color:#fff}
+button.secondary{background:#eef2f8;color:#344054}button.danger{background:#fff0f0;color:#b42318}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.help{font-size:12px;color:#667085;line-height:1.6;margin-top:8px}.warning{background:#fff8e8;border:1px solid #f4dfae;color:#7a4b00;padding:12px;border-radius:10px;font-size:13px;line-height:1.55}
+.status{font-size:13px;color:#475467;margin-top:10px;min-height:20px}.sound-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sound{border:1px solid #e5e9f0;border-radius:12px;padding:13px;display:grid;gap:9px}
+.sound-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.sound-name{font-weight:750}.tag{font-size:11px;color:#52627a;background:#f0f3f8;padding:4px 7px;border-radius:6px}
+.sound small{color:#667085}.sound input[type=file]{font-size:12px;padding:7px}.volume-row{display:flex;align-items:center;gap:10px}.volume-row input{padding:0}
+.empty{color:#98a2b3}.footer{font-size:12px;color:#667085;text-align:center;margin-top:26px}
+@media(max-width:700px){.grid,.sound-list{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>🔊 Teacher Sound Library</h1><div class="sub">나만의 교수학습 효과음 관리실</div></div><span class="pill">관리자 도구</span></header>
+<div class="warning"><b>안전 안내</b><br>GitHub 토큰은 이 브라우저 탭의 메모리에만 보관하며 localStorage에 저장하지 않습니다. 작업이 끝나면 토큰을 폐기하거나 권한을 회수할 수 있습니다. 토큰을 다른 사람과 공유하지 마세요.</div>
+<section class="panel">
+<h2>1. GitHub 저장소 연결</h2>
+<div class="grid">
+<div><label>GitHub 사용자명 또는 조직명</label><input id="owner" placeholder="예: my-github-id"></div>
+<div><label>저장소 이름</label><input id="repo" placeholder="예: teacher-sound-library"></div>
+<div><label>브랜치</label><input id="branch" value="main"></div>
+<div><label>Fine-grained Personal Access Token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_..."></div>
+</div>
+<div class="help">토큰은 해당 저장소에 대한 Contents: Read and write 권한만 부여하세요. 공개 저장소라도 파일 업로드에는 쓰기 권한이 필요합니다.</div>
+<div class="actions" style="margin-top:12px"><button id="connect">저장소 연결 확인</button><button class="secondary" id="clearToken">토큰 지우기</button></div>
+<div class="status" id="connectionStatus" role="status"></div>
+</section>
+<section class="panel">
+<h2>2. 효과음 관리 · 30개 기본 슬롯</h2>
+<div class="grid" style="margin-bottom:14px">
+<div><label>카테고리</label><select id="categoryFilter"><option value="">전체 카테고리</option></select></div>
+<div><label>검색</label><input id="search" placeholder="이름 또는 ID 검색"></div>
+</div>
+<div class="actions" style="margin-bottom:14px">
+<button class="secondary" id="refresh">GitHub에서 목록 새로고침</button>
+<button id="saveSettings">음량·사용 설정 저장</button>
+<span class="help">각 슬롯에 MP3/WAV/OGG 파일을 올리면 저장소에 등록됩니다.</span>
+</div>
+<div class="sound-list" id="soundList"></div>
+<div class="status" id="uploadStatus" role="status"></div>
+</section>
+<section class="panel">
+<h2>3. 배포 및 연결</h2>
+<p class="help">효과음 파일과 manifest.json이 GitHub에 커밋되면 Vercel이 자동 배포합니다. 배포 완료 후 각 프로그램에서 아래 라이브러리 주소를 불러오세요.</p>
+<div class="grid">
+<div><label>배포된 라이브러리 주소</label><input id="libraryUrl" placeholder="https://내저장소.vercel.app"></div>
+<div><label>프로그램 식별자 예시</label><input id="programId" value="math-quiz" placeholder="예: spelling-game"></div>
+</div>
+<div class="actions" style="margin-top:12px"><button id="copySnippet">연결 코드 복사</button><button class="secondary" id="copyUrl">라이브러리 주소 복사</button></div>
+<pre id="snippet" style="white-space:pre-wrap;background:#101828;color:#e6edf7;padding:14px;border-radius:10px;font-size:12px;overflow:auto;margin-top:14px"></pre>
+</section>
+<div class="footer">Teacher Sound Library · 직접 보유한 음원만 등록하고 사용 권한을 확인하세요.</div>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id);
+let manifest = null;
+let token = "";
+let repoInfo = null;
+const categories = ["정답","오답","시작·종료","인터페이스","시간·진행","보상·응원","안내·기타"];
+const b64 = bytes => {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i=0;i<bytes.length;i+=chunk) binary += String.fromCharCode(...bytes.subarray(i,i+chunk));
+  return btoa(binary);
+};
+function setStatus(id,msg,isError=false){$(id).textContent=msg;$(id).style.color=isError?"#b42318":"#067647";}
+function headers(){return {"Authorization":`Bearer ${token}`,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};}
+function api(path,opts={}){return fetch(`https://api.github.com${path}`,{...opts,headers:{...headers(),...(opts.headers||{})}});}
+function pathFor(file){return `/${repoInfo.owner}/${repoInfo.repo}/contents/${file.split("/").map(encodeURIComponent).join("/")}`;}
+async function getFile(path){
+ const r=await api(path); if(r.status===404)return null;
+ if(!r.ok)throw new Error(`GitHub API 오류 ${r.status}: ${await r.text()}`);
+ return r.json();
+}
+async function putFile(path,content,message,sha){
+ const body={message,content,branch:repoInfo.branch}; if(sha)body.sha=sha;
+ const r=await api(path,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error(`업로드 실패 ${r.status}: ${await r.text()}`);
+ return r.json();
+}
+async function loadManifest(){
+ const url=`/sounds/manifest.json?refresh=${Date.now()}`;
+ const r=await fetch(url,{cache:"no-store"});
+ if(!r.ok)throw new Error("현재 배포본의 manifest.json을 읽지 못했습니다. GitHub 저장소에 연결한 뒤 파일을 확인하세요.");
+ manifest=await r.json(); render();
+}
+function render(){
+ const filter=$("categoryFilter").value, query=$("search").value.trim().toLowerCase();
+ $("soundList").innerHTML="";
+ manifest.sounds.filter(s=>(!filter||s.category===filter)&&(!query||`${s.name} ${s.id}`.toLowerCase().includes(query))).forEach(sound=>{
+  const card=document.createElement("article");card.className="sound";
+  const top=document.createElement("div");top.className="sound-top";
+  const name=document.createElement("div");name.className="sound-name";name.textContent=sound.name;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=sound.category;
+  top.append(name,tag);
+  const id=document.createElement("small");id.textContent=`${sound.id} · ${sound.file||"파일 미등록"}`;
+  const file=document.createElement("input");file.type="file";file.accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,.mp3,.wav,.ogg,.m4a";
+  const row=document.createElement("div");row.className="actions";
+  const preview=document.createElement("button");preview.className="secondary";preview.textContent="미리 듣기";preview.disabled=!sound.file;
+  preview.onclick=()=>{const a=new Audio(new URL(sound.file, $("libraryUrl").value.trim().replace(/\/+$/,"")+"/"));a.volume=Number(sound.volume??.7);a.play().catch(e=>setStatus("uploadStatus","재생 실패: "+e.message,true));};
+  const upload=document.createElement("button");upload.textContent="파일 업로드";upload.disabled=!repoInfo||!token;
+  upload.onclick=()=>uploadSound(sound,file.files[0],upload);
+  const volume=document.createElement("div");volume.className="volume-row";
+  const enabledLabel=document.createElement("label");enabledLabel.style.margin="0";enabledLabel.style.display="flex";enabledLabel.style.alignItems="center";enabledLabel.style.gap="6px";
+  const enabled=document.createElement("input");enabled.type="checkbox";enabled.style.width="auto";enabled.checked=sound.enabled!==false;enabled.onchange=()=>{sound.enabled=enabled.checked;};
+  enabledLabel.append(enabled,document.createTextNode("사용"));
+  const volLabel=document.createElement("small");volLabel.textContent="음량";
+  const slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="100";slider.value=Math.round((sound.volume??.7)*100);
+  const pct=document.createElement("small");pct.textContent=slider.value+"%";
+  slider.oninput=()=>{sound.volume=Number(slider.value)/100;pct.textContent=slider.value+"%";};
+  volume.append(enabledLabel,volLabel,slider,pct);
+  row.append(preview,upload);
+  card.append(top,id,file,row,volume);
+  $("soundList").append(card);
+ });
+ if(!$("soundList").children.length){$("soundList").innerHTML='<p class="empty">조건에 맞는 효과음이 없습니다.</p>';}
+}
+async function saveManifest(){
+ const path=pathFor("public/sounds/manifest.json");
+ const existing=await getFile(path);
+ const bytes=new TextEncoder().encode(JSON.stringify({...manifest,updatedAt:new Date().toISOString()},null,2));
+ await putFile(path,b64(bytes),"Update sound library manifest",existing?.sha);
+}
+async function uploadSound(sound,file,button){
+ if(!file){setStatus("uploadStatus","먼저 업로드할 음원 파일을 선택하세요.",true);return;}
+ if(!/^audio\/|\.mp3$|\.wav$|\.ogg$|\.m4a$/i.test(file.type+" "+file.name)){setStatus("uploadStatus","MP3, WAV, OGG, M4A 파일만 등록할 수 있습니다.",true);return;}
+ if(file.size>20*1024*1024){setStatus("uploadStatus","파일 하나는 20MB 이하로 준비해 주세요.",true);return;}
+ if(!repoInfo||!token){setStatus("uploadStatus","먼저 GitHub 저장소에 연결하세요.",true);return;}
+ button.disabled=true;setStatus("uploadStatus",`${sound.name} 업로드 중...`);
+ try{
+  const ext=(file.name.split(".").pop()||"mp3").toLowerCase();
+  const filename=`${sound.id}.${ext}`;
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const path=pathFor(`public/sounds/${filename}`);
+  const old=await getFile(path);
+  await putFile(path,b64(bytes),`Add sound: ${sound.id}`,old?.sha);
+  sound.file=`/sounds/${filename}`;
+  await saveManifest();
+  setStatus("uploadStatus",`${sound.name} 등록 완료. Vercel 자동 배포를 기다려 주세요.`);
+  render();
+ }catch(e){setStatus("uploadStatus",e.message,true);}
+ finally{button.disabled=false;}
+}
+$("connect").onclick=async()=>{
+ const owner=$("owner").value.trim(),repo=$("repo").value.trim(),branch=$("branch").value.trim()||"main",t=$("token").value.trim();
+ if(!owner||!repo||!t){setStatus("connectionStatus","사용자명, 저장소, 토큰을 모두 입력하세요.",true);return;}
+ token=t;repoInfo={owner,repo,branch};
+ try{
+  const r=await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+  if(!r.ok)throw new Error(`저장소 확인 실패 ${r.status}. 토큰과 저장소 권한을 확인하세요.`);
+  setStatus("connectionStatus",`연결 성공: ${owner}/${repo} (${branch})`);
+  render();
+ }catch(e){token="";repoInfo=null;setStatus("connectionStatus",e.message,true);}
+};
+$("clearToken").onclick=()=>{$("token").value="";token="";repoInfo=null;setStatus("connectionStatus","토큰을 지웠습니다.");render();};
+$("refresh").onclick=()=>loadManifest().catch(e=>setStatus("uploadStatus",e.message,true));
+$("saveSettings").onclick=async()=>{if(!repoInfo||!token){setStatus("uploadStatus","먼저 GitHub 저장소에 연결하세요.",true);return;}try{await saveManifest();setStatus("uploadStatus","효과음별 음량과 사용 설정을 저장했습니다. Vercel 배포 완료 후 반영됩니다.");}catch(e){setStatus("uploadStatus",e.message,true);}};
+$("categoryFilter").innerHTML+=[...categories].map(c=>`<option>${c}</option>`).join("");
+$("categoryFilter").onchange=render;$("search").oninput=render;
+$("copyUrl").onclick=()=>navigator.clipboard.writeText($("libraryUrl").value.trim()).then(()=>setStatus("uploadStatus","주소를 복사했습니다."));
+function updateSnippet(){
+ const base=$("libraryUrl").value.trim().replace(/\/+$/,""),pid=$("programId").value.trim()||"my-class-app";
+ $("snippet").textContent=`import { createTeacherSound } from "${base}/sound.js";\n\nconst TeacherSound = createTeacherSound({\n  baseUrl: "${base}/",\n  programId: "${pid}"\n});\n\nawait TeacherSound.init();\nTeacherSound.play("correct-01");\nTeacherSound.playRandom("정답");\nTeacherSound.setVolume(0.7);\nTeacherSound.mute(false);`;
+}
+$("libraryUrl").oninput=updateSnippet;$("programId").oninput=updateSnippet;
+$("copySnippet").onclick=()=>{updateSnippet();navigator.clipboard.writeText($("snippet").textContent).then(()=>setStatus("uploadStatus","연결 코드를 복사했습니다."));};
+updateSnippet();
+loadManifest().catch(e=>setStatus("uploadStatus",e.message,true));
+</script>
+</body>
+</html>

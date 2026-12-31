@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "libraryName": "Teacher Sound Library",
+  "updatedAt": null,
+  "sounds": [
+    {
+      "id": "correct-01",
+      "name": "정답 기본",
+      "category": "정답",
+      "file": null,
+      "volume": 0.75,
+      "enabled": true
+    },
+    {
+      "id": "correct-02",
+      "name": "정답 반짝",
+      "category": "정답",
+      "file": null,
+      "volume": 0.75,
+      "enabled": true
+    },
+    {
+      "id": "correct-03",
+      "name": "정답 신남",
+      "category": "정답",
+      "file": null,
+      "volume": 0.75,
+      "enabled": true
+    },
+    {
+      "id": "correct-04",
+      "name": "정답 짧은 팡파르",
+      "category": "정답",
+      "file": null,
+      "volume": 0.75,
+      "enabled": true
+    },
+    {
+      "id": "correct-05",
+      "name": "정답 칭찬",
+      "category": "정답",
+      "file": null,
+      "volume": 0.75,
+      "enabled": true
+    },
+    {
+      "id": "wrong-01",
+      "name": "오답 기본",
+      "category": "오답",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "wrong-02",
+      "name": "오답 부드럽게",
+      "category": "오답",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "wrong-03",
+      "name": "다시 도전",
+      "category": "오답",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "wrong-04",
+      "name": "아쉬움",
+      "category": "오답",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "wrong-05",
+      "name": "힌트",
+      "category": "오답",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "start-01",
+      "name": "게임 시작",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "start-02",
+      "name": "준비",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "start-03",
+      "name": "카운트다운",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "finish-01",
+      "name": "게임 완료",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "finish-02",
+      "name": "단계 통과",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "finish-03",
+      "name": "최종 우승",
+      "category": "시작·종료",
+      "file": null,
+      "volume": 0.85,
+      "enabled": true
+    },
+    {
+      "id": "click-01",
+      "name": "버튼 클릭",
+      "category": "인터페이스",
+      "file": null,
+      "volume": 0.35,
+      "enabled": true
+    },
+    {
+      "id": "click-02",
+      "name": "선택",
+      "category": "인터페이스",
+      "file": null,
+      "volume": 0.35,
+      "enabled": true
+    },
+    {
+      "id": "click-03",
+      "name": "화면 전환",
+      "category": "인터페이스",
+      "file": null,
+      "volume": 0.4,
+      "enabled": true
+    },
+    {
+      "id": "click-04",
+      "name": "팝업 열기",
+      "category": "인터페이스",
+      "file": null,
+      "volume": 0.4,
+      "enabled": true
+    },
+    {
+      "id": "timer-01",
+      "name": "시간 알림",
+      "category": "시간·진행",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "timer-02",
+      "name": "시간 종료",
+      "category": "시간·진행",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "timer-03",
+      "name": "초읽기",
+      "category": "시간·진행",
+      "file": null,
+      "volume": 0.55,
+      "enabled": true
+    },
+    {
+      "id": "reward-01",
+      "name": "칭찬",
+      "category": "보상·응원",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "reward-02",
+      "name": "박수",
+      "category": "보상·응원",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "reward-03",
+      "name": "레벨 업",
+      "category": "보상·응원",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "reward-04",
+      "name": "별 획득",
+      "category": "보상·응원",
+      "file": null,
+      "volume": 0.7,
+      "enabled": true
+    },
+    {
+      "id": "voice-01",
+      "name": "안내 음성 1",
+      "category": "안내·기타",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "voice-02",
+      "name": "안내 음성 2",
+      "category": "안내·기타",
+      "file": null,
+      "volume": 0.8,
+      "enabled": true
+    },
+    {
+      "id": "misc-01",
+      "name": "기타 효과음",
+      "category": "안내·기타",
+      "file": null,
+      "volume": 0.6,
+      "enabled": true
+    }
+  ]
+}
