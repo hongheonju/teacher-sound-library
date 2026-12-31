@@ -1,13 +1,13 @@
 {
   "version": 1,
   "libraryName": "Teacher Sound Library",
-  "updatedAt": null,
+  "updatedAt": "2026-12-31T13:27:48.366Z",
   "sounds": [
     {
       "id": "correct-01",
       "name": "정답 기본",
       "category": "정답",
-      "file": null,
+      "file": "/sounds/correct-01.mp3",
       "volume": 0.75,
       "enabled": true
     },
