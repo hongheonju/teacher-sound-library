@@ -1,7 +1,7 @@
 {
   "version": 1,
   "libraryName": "Teacher Sound Library",
-  "updatedAt": "2026-12-31T13:33:35.870Z",
+  "updatedAt": "2026-12-31T13:33:56.845Z",
   "sounds": [
     {
       "id": "correct-01",
@@ -231,7 +231,7 @@
       "id": "voice-02",
       "name": "안내 음성 2",
       "category": "안내·기타",
-      "file": null,
+      "file": "/sounds/voice-02.mp3",
       "volume": 0.8,
       "enabled": true
     },
