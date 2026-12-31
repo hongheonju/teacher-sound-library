@@ -1,7 +1,7 @@
 {
   "version": 1,
   "libraryName": "Teacher Sound Library",
-  "updatedAt": "2026-12-31T13:31:44.056Z",
+  "updatedAt": "2026-12-31T13:32:05.084Z",
   "sounds": [
     {
       "id": "correct-01",
@@ -55,7 +55,7 @@
       "id": "wrong-02",
       "name": "오답 부드럽게",
       "category": "오답",
-      "file": null,
+      "file": "/sounds/wrong-02.mp3",
       "volume": 0.55,
       "enabled": true
     },
