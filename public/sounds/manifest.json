@@ -1,7 +1,7 @@
 {
   "version": 1,
   "libraryName": "Teacher Sound Library",
-  "updatedAt": "2026-12-31T13:32:05.084Z",
+  "updatedAt": "2026-12-31T13:32:22.281Z",
   "sounds": [
     {
       "id": "correct-01",
@@ -111,7 +111,7 @@
       "id": "finish-01",
       "name": "게임 완료",
       "category": "시작·종료",
-      "file": null,
+      "file": "/sounds/finish-01.mp3",
       "volume": 0.8,
       "enabled": true
     },
